@@ -492,3 +492,11 @@ footer#footer{display:grid;grid-template-columns:1fr min(42vw,560px) 1fr;justify
 :is(.scene-away, .scene-away *, #home[inert] *, main[inert] *, footer[inert] *)::after {
   animation-play-state:paused!important;
 }
+
+#footer .footer-note{width:100%;min-width:0}
+#footer .copyright{display:flex;justify-content:center;align-items:center;gap:8px clamp(22px,3vw,54px);flex-wrap:wrap}
+#footer .copyright>span{white-space:nowrap}
+@media(min-width:741px){
+ #footer .copyright{width:120%;margin-inline:-10%;font-size:clamp(13px,1.34vw,15px)}
+}
+@media(max-width:540px){#footer .copyright{flex-direction:column}}
