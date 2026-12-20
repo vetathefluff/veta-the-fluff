@@ -167,6 +167,64 @@ function glitter(parent){
 const note=find('#creator-note')
 note.querySelector('button').onclick=()=>note.close()
 note.onclick=e=>{if(e.target===note)note.close()}
+let writingFrame=0
+function finishLetter(){
+ cancelAnimationFrame(writingFrame)
+ writingFrame=0
+ window.CSS?.highlights?.delete('unwritten')
+ note.querySelectorAll('.ink-leaf').forEach(el=>el.remove())
+}
+note.addEventListener('close',finishLetter)
+note.querySelector('article').addEventListener('click',finishLetter)
+quiet.addEventListener('change',finishLetter)
+function writeLetter(){
+ finishLetter()
+ if(quiet.matches || !window.Highlight || !window.CSS?.highlights)return
+ // Keep the entire letter in layout and available to screen readers.
+ const lines=Array.from(note.querySelectorAll('p,.signature'),el=>el.firstChild)
+ const tail=new Range(), tip=new Range()
+ tail.setStart(lines[0],0)
+ tail.setEnd(lines.at(-1),lines.at(-1).length)
+ CSS.highlights.set('unwritten',new Highlight(tail))
+ let start=performance.now()+360, last=0, line=0, count=0
+ function reveal(now){
+   const text=lines[line]
+   const n=Math.min(text.length,Math.floor((now-start)/21))
+   if(n>count){
+     count=n
+     tail.setStart(text,n)
+     if(now-last>125 && text.data[n-1]!==' '){
+       last=now
+       tip.setStart(text,n-1)
+       tip.setEnd(text,n)
+       const box=tip.getBoundingClientRect(), panel=note.getBoundingClientRect()
+       if(box.top>panel.top && box.bottom<panel.bottom){
+         const leaf=document.createElement('i')
+         leaf.className='ink-leaf'
+         leaf.setAttribute('aria-hidden','true')
+         leaf.style.left=(box.right-panel.left-4)+'px'
+         leaf.style.top=(box.top-panel.top+note.scrollTop)+'px'
+         leaf.style.color=['#ffe19a','#93fff1','#ffc7ee'][Math.floor(Math.random()*3)]
+         leaf.style.setProperty('--drift',(Math.random()*40-20)+'px')
+         note.append(leaf)
+         leaf.onanimationend=e=>{if(e.target===leaf)leaf.remove()}
+       }
+     }
+     if(n===text.length){
+       if(++line===lines.length){
+         CSS.highlights.delete('unwritten')
+         writingFrame=0
+         return
+       }
+       count=0
+       start=now+190
+     }
+   }
+   writingFrame=requestAnimationFrame(reveal)
+ }
+ writingFrame=requestAnimationFrame(reveal)
+}
+
 function enchantDoor(portal){
  const art=document.createElement('div')
  art.className='portal-art'
@@ -183,6 +241,7 @@ function enchantDoor(portal){
  portal.onclick=()=>{
    note.showModal()
    note.scrollTop=0
+   writeLetter()
  }
 }
 function renderProducts(n){
@@ -387,6 +446,3 @@ close.onclick=()=>{
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;run()}).observe(area)
  reduced.addEventListener('change',run)
 })()
-
-
-
