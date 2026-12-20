@@ -139,7 +139,6 @@ close.textContent='Close the mountain'
 secret.append(close)
 const shelf=find('.products'), controls=find('.product-controls')
 const items=[
- [['artbook','The Art of Veta the Fluff']],
  [['vetaspecial','Veta'],['elwiraspecial','Elwira']],
  ['Frog','Fox','Celest','Bunny','Bird','Snail'].map((name,i)=>['plushies',name,i]), []
 ]
@@ -165,39 +164,9 @@ function glitter(parent){
  }
  setTimeout(()=>layer.remove(),2300)
 }
-const watch=document.createElement('button')
-watch.type='button'
-watch.className='watch-plushies'
-watch.textContent='▶  Watch the plushies'
-watch.hidden=true
-controls.after(watch)
-const cinema=document.createElement('dialog')
-cinema.id='plush-cinema'
-cinema.setAttribute('aria-label','Upcoming plushies video')
-cinema.innerHTML='<div><a href="https://youtu.be/Nny17weJsj8" target="_blank" rel="noopener">Watch on YouTube ↗</a><button type="button" aria-label="Close video">×</button></div>'
-document.body.append(cinema)
-const soundtrack=find('#music')
-let resumeMusic=false
-watch.onclick=()=>playTrailer('Nny17weJsj8','Upcoming Veta the Fluff plushies')
-function playTrailer(id,title){
- cinema.setAttribute('aria-label',title)
- cinema.querySelector('a').href='https://youtu.be/'+id
- resumeMusic=!soundtrack.paused
- soundtrack.pause()
- const player=document.createElement('iframe')
- player.title=title
- player.allow='autoplay; encrypted-media; fullscreen; picture-in-picture'
- player.referrerPolicy='strict-origin-when-cross-origin'
- player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1'
- cinema.append(player)
- cinema.showModal()
-}
-cinema.querySelector('button').onclick=()=>cinema.close()
-cinema.onclick=e=>{if(e.target===cinema)cinema.close()}
-cinema.onclose=()=>{
- cinema.querySelector('iframe')?.remove()
- if(resumeMusic && find('#music-key').getAttribute('aria-pressed')==='true')soundtrack.play().catch(()=>{})
-}
+const note=find('#creator-note')
+note.querySelector('button').onclick=()=>note.close()
+note.onclick=e=>{if(e.target===note)note.close()}
 function enchantDoor(portal){
  const art=document.createElement('div')
  art.className='portal-art'
@@ -212,27 +181,21 @@ function enchantDoor(portal){
    art.append(star)
  }
  portal.onclick=()=>{
-   playTrailer('BdgsKo0TsqU','Upcoming Merch')
-   if(!quiet.matches){
-     const flare=document.createElement('div')
-     flare.className='portal-flare'
-     cinema.append(flare)
-     flare.animate([{opacity:.95,scale:.4},{opacity:.8,scale:1.2,offset:.35},{opacity:0,scale:2}],650).onfinish=()=>flare.remove()
-   }
+   note.showModal()
+   note.scrollTop=0
  }
 }
 function renderProducts(n){
  current=(n+items.length)%items.length
  shelf.replaceChildren()
- shelf.dataset.page=current
- watch.hidden=current!==2
- controls.querySelector('span').textContent=(current+1)+' / '+items.length+'  ·  '+['Artbook','Veta & Elwira','More plushies','Upcoming Merch'][current]
- if(current===3){
+ shelf.dataset.page=['pair','friends','portal'][current]
+ controls.querySelector('span').textContent=(current+1)+' / '+items.length+'  ·  '+['Veta & Elwira','More plushies','Creator’s Note'][current]
+ if(current===2){
    const portal=document.createElement('button')
    portal.type='button'
    portal.className='merch-door'
-   portal.setAttribute('aria-label','Watch the Upcoming Merch video')
-   portal.innerHTML='<img src="images/display/merch-portal.webp" alt=""><span>▶ &nbsp; Watch the preview</span>'
+   portal.setAttribute('aria-label','Read the Creator’s Note')
+   portal.innerHTML='<img src="images/display/merch-portal.webp" alt=""><span>✦ &nbsp; Read the note</span>'
    enchantDoor(portal)
    shelf.append(portal)
  }
@@ -246,7 +209,7 @@ function renderProducts(n){
      card.style.animationDelay=(-tile*.42)+'s'
    }
    const picture=document.createElement('span')
-   picture.className='product-image '+(current===0?'artbook':'wide')
+   picture.className='product-image wide'
    if(tile===undefined){
      const img=new Image()
      img.src='images/display/'+file+'-preview.webp'
@@ -257,7 +220,7 @@ function renderProducts(n){
      picture.style.backgroundPosition=(tile%3*50)+'% '+Math.floor(tile/3)*100+'%'
    }
    card.append(picture)
-   if(current<2)card.append(name)
+   if(tile===undefined)card.append(name)
    shelf.append(card)
    if(tile!==undefined)continue
    card.onclick=()=>{
