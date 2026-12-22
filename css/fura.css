@@ -49,7 +49,26 @@ button:disabled{opacity:.3;cursor:default}
 .friends img{height:185px;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 22px #b472cf66)}
 .grid{grid-template-columns:repeat(3,1fr);gap:18px}
 .grid img{display:block;width:100%;border-radius:14px;transition:.3s}
-.grid button:hover img{transform:scale(1.035)}
+.grid button{position:relative;border-radius:14px}
+.grid button::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:0 0 8px #fff3bba6,0 0 19px 2px #b58affaa;
+ opacity:.65;transition:transform .3s
+}
+.grid button:is(:hover,:focus-visible) img,
+.grid button:is(:hover,:focus-visible)::before{transform:scale(1.035)}
+@media(prefers-reduced-motion:no-preference){
+ .grid button::before{animation:galleryGlow 9s ease-in-out var(--phase,0s) infinite}
+ .grid button:nth-child(2){--phase:-6s}
+ .grid button:nth-child(3){--phase:-3s}
+ .grid button:nth-child(4){--phase:-4.5s}
+ .grid button:nth-child(5){--phase:-1.5s}
+ .grid button:nth-child(6){--phase:-7.5s}
+}
+@keyframes galleryGlow{
+ 0%,100%{opacity:1}
+ 32%,68%{opacity:.36}
+}
 dialog{background:var(--bg);color:var(--ink);border:0;border-radius:18px;padding:12px}
 dialog::backdrop{background:#090514da}
 dialog img{max-width:85vw;max-height:68vh;display:block}
