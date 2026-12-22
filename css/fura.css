@@ -80,11 +80,8 @@ section,footer{padding:65px 7%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .grid img{aspect-ratio:16/9}.grid button{width:100%}.intro p{text-wrap:balance}@media(max-width:800px){.intro p{text-shadow:0 1px 5px var(--bg)}.intro{background:radial-gradient(ellipse,var(--shade),transparent 74%)}}
-.grid.single button:not([hidden]){grid-column:1/-1;width:calc((100% - 18px)*2/3);justify-self:center}
-#sets span{min-width:52px}
-#sets button:hover{background:var(--wash)}
 dialog .pages button{flex-shrink:0}
-@media(max-width:800px){.grid.single{aspect-ratio:16/13.5;align-items:center;padding-block:9px;box-sizing:content-box}.grid.single button:not([hidden]){width:100%}dialog .pages{gap:10px;font-size:15px}}
+@media(max-width:800px){dialog .pages{gap:10px;font-size:15px}}
 
 .grid img{object-fit:cover}
 .copyright{margin-top:24px;font-size:15px;color:#c9a326}
