@@ -179,7 +179,7 @@ $('.pages button').onclick=()=>read(-1)
 $('.pages button:last-child').onclick=()=>read(1)
 read()
 // Illustration IDs follow Order.docx. Source number = ID + 98.
-const gallery=[[4,"Too warm in the tall grass"],[5,"A breeze from the mountain"],[31,"The well at night"],[6,"Into the blue"],[21,"The reflecting pool"],[19,"A quiet embrace"],[15,"The mushroom forest"],[16,"The hidden doors"],[32,"A little purple friend"],[10,"A crack in the stone eagle"],[26,"Elwira shines"],[27,"A tear and a smile"]]
+const gallery=[[6,"Into the blue"],[21,"The reflecting pool"],[19,"A quiet embrace"],[15,"The mushroom forest"],[16,"The hidden doors"],[32,"A little purple friend"]]
 let current=0
 const modal=$('dialog')
 function show(i){
@@ -205,25 +205,7 @@ document.addEventListener('keydown',e=>{
  else if(!spreadBook.hidden&&e.target!==contents&&$('#story').getBoundingClientRect().top<innerHeight/2&&$('#story').getBoundingClientRect().bottom>innerHeight/2&&lore[page+d])read(d)
 })
 const grid=$('.grid')
-const sets=Math.ceil(gallery.length/6)
-let setIndex=0
-grid.insertAdjacentHTML('afterend','<div class="pages" id="sets"><button aria-label="Previous six images">←</button><span aria-live="polite"></span><button aria-label="Next six images">→</button></div>')
-function showSet(n){
- const direction=Math.sign(n-setIndex)
- setIndex=(n+sets)%sets
- const first=setIndex*6
- Array.from(grid.children).forEach((item,i)=>item.hidden=i<first||i>=first+6)
- grid.classList.toggle('single',gallery.length-first===1)
- $('#sets span').textContent=(setIndex+1)+' / '+sets
- if(direction&&!reduced.matches)grid.animate([{opacity:.3,transform:'translateX('+direction*22+'px)'},{opacity:1,transform:'none'}],260)
-}
-$('#sets button').onclick=()=>showSet(setIndex-1)
-$('#sets button:last-child').onclick=()=>showSet(setIndex+1)
-modal.onclose=()=>{
- showSet(Math.floor(current/6))
- grid.children[current].focus({preventScroll:true})
-}
-showSet(0)
+modal.onclose=()=>grid.children[current].focus({preventScroll:true})
 
 function updateCopyrightYear(){
  const now=new Date()
