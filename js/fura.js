@@ -158,7 +158,7 @@ $('.pages button').onclick=()=>read(-1)
 $('.pages button:last-child').onclick=()=>read(1)
 read()
 // Illustration IDs follow Order.docx. Source number = ID + 98.
-const gallery=[[3, "Golden hour by the windmill"], [2, "Veta among the flowers"], [4, "Too warm in the tall grass"], [5, "A breeze from the mountain"], [6, "Into the blue"], [24, "Elwira and Veta among the sparks"], [15, "The mushroom forest"], [32, "A little purple friend"], [28, "A moonlit nap"], [29, "Waking beneath the moon"], [21, "The reflecting pool"], [20, "A bed of ice"], [18, "Inside the ice cave"], [19, "A quiet embrace"], [14, "Wings among thorns"], [10, "A crack in the stone eagle"], [11, "A heart of branches"], [13, "Light beneath the roots"], [12, "A fiery gaze"], [9, "The heart of the tree"], [16, "The hidden doors"], [17, "The hall of eagles"], [22, "Thorny roots"], [23, "Eyes in the dark"], [8, "The Eagle beneath the moon"], [7, "The Eagle spreads its wings"], [25, "A worried glance"], [26, "Elwira shines"], [27, "A tear and a smile"], [31, "The well at night"], [30, "Fura Meadows"], [70, "Lights in the forest"], [71, "Translucent animals"], [72, "Aurora over the frozen lake"], [73, "The eagle pillars"], [74, "Celest's Heart"]]
+const gallery=[[4,"Too warm in the tall grass"],[5,"A breeze from the mountain"],[31,"The well at night"],[6,"Into the blue"],[21,"The reflecting pool"],[19,"A quiet embrace"],[15,"The mushroom forest"],[16,"The hidden doors"],[32,"A little purple friend"],[10,"A crack in the stone eagle"],[26,"Elwira shines"],[27,"A tear and a smile"]]
 let current=0
 const modal=$('dialog')
 function show(i){
