@@ -98,10 +98,22 @@ floatingVeta.onclick=e=>{
    {duration:reduced.matches?950:2600,easing:'ease-in-out'})
 }
 const contents=$('#contents')
-const descriptions=[
-'Veta in the evening sun','A blue light surrounded by roots','The Celest above a floating island','A path through glowing mushrooms','Elwira and Veta among sparks','Blue light filtering through the grove','A radiant heart inside the tree','The Eagle beneath the moon','Veta at the foot of the mountain','Thorns twisting around the roots','Light splitting the mountain','Veta in a meadow of orange flowers','A violet Luminari beside Veta','Veta asleep among ice crystals','Veta holding a leaf in the summer heat','Veta falling into blue light','Veta embracing Elwira','A dark wing behind thorns','Veta at the reflecting pool','Elwira watching over sleeping Veta','Veta and Elwira in a frozen hollow','A hall lined with stone eagles','Pink eyes among thorns','A crack in the stone Eagle’s eye','The Eagle with outstretched wings','Elwira glowing gold','Veta smiling through tears','A spiral of light inside the well','The cottage and stream in Fura Meadows']
 lore.forEach(([title],i)=>contents.add(new Option((i+1)+' · '+title,i)))
+const cover=$('.folio-cover'), spreadBook=$('#spread'), chapterNav=$('#story .pages')
 let page=0
+try{
+ const saved=Number(localStorage.getItem('fura.chapter'))
+ if(Number.isInteger(saved)&&lore[saved])page=saved
+}catch{}
+function toggleStory(open){
+ cover.hidden=open
+ spreadBook.hidden=chapterNav.hidden=!open
+ const target=open?spreadBook:cover
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'nearest',behavior:'instant'})
+}
+cover.onclick=()=>toggleStory(true)
+$('.silk').onclick=()=>toggleStory(false)
 contents.onchange=()=>read(contents.selectedIndex-page)
 function read(turn=0){
  if(!lore[page+turn])return
@@ -114,17 +126,26 @@ function read(turn=0){
  const resting=old?spread.querySelector(forward?'.plate':'article').cloneNode(true):null
  page+=turn
  const [title,...paragraphs]=lore[page]
- const art=$('.chapter img'),text=$('.chapter article')
- art.src='images/book/'+(page+1)+'.webp'
- art.alt=descriptions[page]
+ const text=$('.chapter article'),opening=$('.opening')
+ if(turn)try{localStorage.setItem('fura.chapter',String(page))}catch{}
+ cover.querySelector('strong').textContent=page?'Continue · Chapter '+(page+1):'Open the book'
+ // Balance the spread at paragraph breaks, allowing room for the heading.
+ const weights=paragraphs.map(p=>Math.ceil(p.length/40)+0.6)
+ const target=(weights.reduce((a,b)=>a+b,0)-4)/2
+ let split=1,used=weights[0]
+ while(split<weights.length-1 && used+weights[split]/2<target)used+=weights[split++]
+ $('.plate').dataset.folio=page*2+1
+ text.dataset.folio=page*2+2
  $('.plate small').textContent='Chapter '+(page+1)+' of '+lore.length
  $('.plate h3').textContent=title
  contents.selectedIndex=page
- text.replaceChildren(...paragraphs.map(line=>{
+ const lines=paragraphs.map(line=>{
   const p=document.createElement('p')
   p.textContent=line
   return p
- }))
+ })
+ opening.replaceChildren(...lines.slice(0,split))
+ text.replaceChildren(...lines.slice(split))
  $('#story .pages button').disabled=!page
  $('#story .pages button:last-child').disabled=page===lore.length-1
  if(turn&&$('.chapter').getBoundingClientRect().top < -10)
@@ -181,7 +202,7 @@ document.addEventListener('keydown',e=>{
  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
  if(!d)return
  if(modal.open)show(current+d)
- else if($('#story').getBoundingClientRect().top<innerHeight/2&&$('#story').getBoundingClientRect().bottom>innerHeight/2&&lore[page+d])read(d)
+ else if(!spreadBook.hidden&&e.target!==contents&&$('#story').getBoundingClientRect().top<innerHeight/2&&$('#story').getBoundingClientRect().bottom>innerHeight/2&&lore[page+d])read(d)
 })
 const grid=$('.grid')
 const sets=Math.ceil(gallery.length/6)

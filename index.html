@@ -6,9 +6,9 @@
 <title>Veta The Fluff · A Tale from Fura</title>
 <meta name="description" content="Follow Veta, the fluffiest sheep in Fura, down an old well and into the Land of Illusions.">
 <link rel="icon" type="image/webp" href="images/fura38.webp">
-<link rel="stylesheet" href="css/fura.css?v=credits2">
+<link rel="stylesheet" href="css/fura.css?v=folio1">
 <script defer src="js/book.js"></script>
-<script defer src="js/fura.js?v=treasures3"></script>
+<script defer src="js/fura.js?v=folio1"></script>
 <link rel="stylesheet" href="css/secrets.css?v=ink1">
 <script defer src="js/secrets.js?v=ink1"></script>
 </head>
@@ -26,7 +26,7 @@
 <button id="veta" aria-label="Make Veta glow"><span class="veta-light" aria-hidden="true"></span><img src="images/display/veta-float.webp" alt="Veta floating among stars"></button><img class="spirit" src="images/fura64.webp" alt="Elwira">
 <div class="lights" aria-hidden="true"></div>
 <nav>
-<a class="brand" href="#home"><img src="images/fura38.webp" alt="">Veta The Fluff</a>
+<a class="brand" href="#home"><img src="images/veta-profile.webp" alt="">Veta The Fluff</a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
 <div id="links"><a href="#home">Home</a><a href="#story">Story</a><a href="#characters">Characters</a><a href="#gallery">Gallery</a><a href="#play">Play</a><a href="#contact">Contact</a></div>
 <span class="toggles"><button id="music-key" aria-label="Site sound">♫</button><button id="theme" aria-label="Switch to light mode">☀</button></span>
@@ -67,12 +67,19 @@
 <small>✦ &nbsp; Veta’s story &nbsp; ✦</small>
 <h2>The Book of Fura</h2>
 <p class="epigraph">If the world ever feels a little too big, remember that even the smallest fluff can make a difference.</p>
-<div class="book-stage"><div class="chapter">
-<div class="plate"><small></small><h3></h3><img loading="lazy" decoding="async" src="images/book/1.webp" alt="Veta in the evening sun"><div aria-hidden="true" style="font-size:18px">✦</div></div>
+<div class="book-stage">
+<button class="folio-cover" aria-controls="spread">
+ <span>The Book of Fura</span>
+ <img src="images/moonlit-cover.webp" loading="lazy" alt="Veta and the spirits beside a moonlit pond">
+ <strong>Open the book</strong>
+</button>
+<div class="chapter" id="spread" hidden tabindex="-1" aria-label="Story" role="region">
+<div class="plate"><small></small><h3></h3><span class="filigree" aria-hidden="true">✦　☽　✦</span><section class="opening"></section></div>
 <article></article>
+<button class="silk" aria-label="Close book and keep my place" title="Close book and keep my place"></button>
 </div>
 <div class="book-spirit" aria-hidden="true"><img loading="lazy" decoding="async" src="images/cast/celest.webp" alt=""></div></div>
-<div class="pages"><button aria-label="Previous chapter">←</button><select aria-label="Choose a chapter" id="contents"></select><button aria-label="Next chapter">→</button></div>
+<div class="pages" hidden><button aria-label="Previous chapter">←</button><select aria-label="Choose a chapter" id="contents"></select><button aria-label="Next chapter">→</button></div>
 </section>
 <section id="characters"><small>✦ &nbsp; Characters &nbsp; ✦</small><h2>The cast of Fura</h2>
 <div class="cast-stage">
@@ -126,7 +133,7 @@
 </div></div>
 </div>
 </section>
-<section id="gallery"><small>✦ &nbsp; Gallery &nbsp; ✦</small><h2>Glimpses of Fura</h2><div class="grid"></div><p class="paw-note">Veta&rsquo;s design varies a little between the book and the game, so you may notice a tiny difference in her paws.</p></section>
+<section id="gallery"><small>✦ &nbsp; Gallery &nbsp; ✦</small><h2>Glimpses of Fura</h2><div class="grid"></div><p class="paw-note">Veta&rsquo;s design varies a little between the gallery and the game, so you may notice a tiny difference in her paws.</p></section>
 <section id="play" aria-labelledby="game-title">
 <small>✦ &nbsp; A little game from Fura &nbsp; ✦</small>
 <h2 id="game-title">Catch the Falling Stars</h2>
