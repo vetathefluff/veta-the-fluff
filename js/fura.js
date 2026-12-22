@@ -179,7 +179,7 @@ $('.pages button').onclick=()=>read(-1)
 $('.pages button:last-child').onclick=()=>read(1)
 read()
 // Illustration IDs follow Order.docx. Source number = ID + 98.
-const gallery=[[6,"Into the blue"],[21,"The reflecting pool"],[19,"A quiet embrace"],[15,"The mushroom forest"],[16,"The hidden doors"],[32,"A little purple friend"]]
+const gallery=[[6,"Into the blue"],[21,"The reflecting pool"],[19,"A quiet embrace"],[15,"The mushroom forest"],[16,"The hidden door"],[32,"A little purple friend"]]
 let current=0
 const modal=$('dialog')
 function show(i){
