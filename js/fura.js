@@ -3,14 +3,18 @@ const lightFX=matchMedia('(max-width: 800px), (pointer: coarse)').matches
 let scrollingUntil=0
 if(lightFX){
  window.addEventListener('scroll',()=>{scrollingUntil=performance.now()+120},{passive:true})
- const preload=new IntersectionObserver(entries=>{
+}
+// Prepare each scene once, shortly before it scrolls into view.
+const preload=new IntersectionObserver(entries=>{
    for(const entry of entries)if(entry.isIntersecting){
-     entry.target.classList.remove('awaiting-view')
+     const section=entry.target
+     section.classList.remove('awaiting-view')
+     if(section.id==='contact'||section.id==='footer')addFairyDust(section,false)
+     if(section.id==='footer')addFairyDust(section.querySelector('.nap'),true)
      preload.unobserve(entry.target)
    }
- },{rootMargin:'1250px 0px'})
- document.querySelectorAll('.awaiting-view').forEach(el=>preload.observe(el))
-}
+},{rootMargin:'900px 0px'})
+document.querySelectorAll('.awaiting-view').forEach(el=>preload.observe(el))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function theme(day){
  document.body.classList.toggle('day',day)
@@ -191,7 +195,7 @@ function show(i){
 }
 gallery.forEach(([pic,label],i)=>{
  const btn=document.createElement('button')
- btn.innerHTML='<img loading="lazy" src="'+'images/thumb'+(pic+98)+'.webp'+'" alt="'+label+'">'
+ btn.innerHTML='<img loading="lazy" decoding="async" src="'+'images/thumb'+(pic+98)+'.webp'+'" alt="'+label+'">'
  btn.onclick=()=>show(i);$('.grid').append(btn)
 })
 $('dialog>button').onclick=()=>modal.close()
@@ -284,9 +288,6 @@ function addFairyDust(host,bed){
  }
  host.append(dust)
 }
-addFairyDust($('#footer'),false)
-addFairyDust($('.nap'),true)
-addFairyDust(document.getElementById('contact'),false)
 
 ;(()=>{
  const pet=document.querySelector('.pet-veta')
